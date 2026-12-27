@@ -1,13 +1,14 @@
 # Review recipe: no public Stratum mapping; mainnet mining locked off.
 # APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
 x-base: &base
-  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:4f57ba9039eb9779b06590227471ac89113f7ebf15ad182bec59296a1928e3ba
+  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:6d138a6645bd01255fc4fbb33b1e4803eab885a3466107d66ffa5dc20a080d12
   user: '10001:10001'
   read_only: true
+  pids_limit: 192
   logging:
     driver: json-file
     options: {max-size: "2m", max-file: "2"}
-  tmpfs: [/tmp]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
   cap_drop: [ALL]
   security_opt: [no-new-privileges:true]
   restart: unless-stopped
@@ -76,6 +77,7 @@ services:
       SCRYPT_SOQ_MAINNET_QUALIFIED: '0'
     depends_on: {init: {condition: service_completed_successfully}}
     volumes: ['${APP_DATA_DIR:?}/data/app:/data', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/ltc:/ltc:ro', '${APP_DATA_DIR:?}/data/doge:/doge:ro', '${APP_DATA_DIR:?}/data/soq:/soq:ro']
+    stop_grace_period: 30s
     mem_limit: 512m
     cpus: 1
 networks:
