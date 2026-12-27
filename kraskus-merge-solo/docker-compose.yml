@@ -1,7 +1,7 @@
 # Review recipe: no public Stratum mapping; mainnet mining locked off.
 # APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
 x-base: &base
-  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:f59fd4cefc24cb49b296aa62a4ada2ca199464075d934401802258647589a7f9
+  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:4f57ba9039eb9779b06590227471ac89113f7ebf15ad182bec59296a1928e3ba
   user: '10001:10001'
   read_only: true
   logging:
