@@ -68,6 +68,19 @@
       "version": "0.5.2",
       "gpu": false,
       "ui_unpublished": true
+    },
+    {
+      "id": "kraskus-merge-solo",
+      "version": "0.1.0-dev.1",
+      "gpu": false,
+      "ui_unpublished": false,
+      "generator": "1.1.1",
+      "generator_commit": "cd248f92dff2cda47642942fac229663ffdc5061",
+      "generation_fixture_commit": "52ca3c39c3c0b82272cf71d52e1fbf598287a251",
+      "source_repo": "kraskuscrypto/Kraskus-Mining-Platform",
+      "source_commit": "df17fd09b81b6683279c8a35599fe766a49f9d23",
+      "generation_run": 52137445734,
+      "image": "ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:c34189985851dbbdd8423120a28d9b0fc50e63e226369a64200e46535a171320"
     }
   ]
 }
