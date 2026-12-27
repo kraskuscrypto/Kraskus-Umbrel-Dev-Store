@@ -1,0 +1,83 @@
+# Review recipe: no public Stratum mapping; mainnet mining locked off.
+# APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
+x-base: &base
+  image: ${SCRYPT_IMAGE:?Set the qualified immutable image reference}
+  user: '10001:10001'
+  read_only: true
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: unless-stopped
+  networks: [private]
+services:
+  app_proxy:
+    environment:
+      APP_HOST: app
+      APP_PORT: 8080
+    networks: [dashboard]
+  init:
+    <<: *base
+    user: '0:0'
+    cap_add: [CHOWN, FOWNER, DAC_OVERRIDE]
+    restart: 'no'
+    entrypoint: [python3, /app/init.py]
+    volumes:
+      - ${APP_DATA_DIR:?}/data/app:/data
+      - ${APP_DATA_DIR:?}/data/ltc:/ltc
+      - ${APP_DATA_DIR:?}/data/doge:/doge
+      - ${APP_DATA_DIR:?}/data/soq:/soq
+      - ${APP_DATA_DIR:?}/data/runtime:/runtime
+      - ${APP_DATA_DIR:?}/data/vendor:/vendor
+  vendor-init:
+    <<: *base
+    restart: 'no'
+    entrypoint: [python3, /app/fetch-vendor.py]
+    depends_on: {init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/vendor:/vendor']
+  ltc:
+    <<: *base
+    entrypoint: [python3, /app/node-supervisor.py]
+    environment: {SCRYPT_NODE_COIN: ltc}
+    depends_on: {vendor-init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/ltc:/ltc', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/vendor:/vendor:ro']
+    stop_grace_period: 330s
+    mem_limit: 1g
+    cpus: 1
+  doge:
+    <<: *base
+    entrypoint: [python3, /app/node-supervisor.py]
+    environment: {SCRYPT_NODE_COIN: doge}
+    depends_on: {vendor-init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/doge:/doge', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/vendor:/vendor:ro']
+    stop_grace_period: 330s
+    mem_limit: 1g
+    cpus: 1
+  soq:
+    <<: *base
+    entrypoint: [python3, /app/node-supervisor.py]
+    environment: {SCRYPT_NODE_COIN: soq}
+    depends_on: {init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/soq:/soq', '${APP_DATA_DIR:?}/data/runtime:/runtime']
+    stop_grace_period: 330s
+    mem_limit: 1g
+    cpus: 1
+  app:
+    networks: [private, dashboard]
+    <<: *base
+    environment:
+      SCRYPT_NETWORK: main
+      SCRYPT_MAINNET_QUALIFIED: '0'
+      SCRYPT_LTC_RPC: http://ltc:9332
+      SCRYPT_DOGE_RPC: http://doge:22555
+      SCRYPT_SOQ_RPC: http://soq:42119
+      SCRYPT_SOQ_MAINNET_QUALIFIED: '0'
+    depends_on: {init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/app:/data', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/ltc:/ltc:ro', '${APP_DATA_DIR:?}/data/doge:/doge:ro', '${APP_DATA_DIR:?}/data/soq:/soq:ro']
+    mem_limit: 512m
+    cpus: 1
+networks:
+  private: {}
+  dashboard: {}
