@@ -8,7 +8,7 @@ description: >-
   payout address for each enabled chain. The candidate allocates 1% per chain
   to its developer address. No built-in wallet. Mainnet work and miner ports
   remain disabled during qualification. Allow at least 100 GiB free for first
-  sync. Block file targets are 1 GiB for LTC, 1 GiB for DOGE and 3 GiB for SOQ.
+  sync. Block file targets are 550 MiB for LTC, 2200 MiB for DOGE and 2200 MiB for SOQ.
   Chainstate, database files and sync overhead require additional disk space.
 version: 0.1.0-dev.1
 category: Mining
