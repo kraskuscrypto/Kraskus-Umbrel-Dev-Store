@@ -1,7 +1,7 @@
 # Review recipe: no public Stratum mapping; mainnet mining locked off.
 # APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
 x-base: &base
-  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:5a135a79f4d5b50ec0345e28c86b60058d19f1d18815795122837665e46bfde7
+  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:7e3c4a2a66605a8fbed34780fac30bcc595190ba537a73926d6492205b92e997
   user: '10001:10001'
   read_only: true
   pids_limit: 192
@@ -30,6 +30,7 @@ services:
       - ${APP_DATA_DIR:?}/data/ltc:/ltc
       - ${APP_DATA_DIR:?}/data/doge:/doge
       - ${APP_DATA_DIR:?}/data/soq:/soq
+      - ${APP_DATA_DIR:?}/data/pep:/pep
       - ${APP_DATA_DIR:?}/data/runtime:/runtime
       - ${APP_DATA_DIR:?}/data/vendor:/vendor
   vendor-init:
@@ -65,6 +66,15 @@ services:
     stop_grace_period: 330s
     mem_limit: 1g
     cpus: 1
+  pep:
+    <<: *base
+    entrypoint: [python3, /app/node-supervisor.py]
+    environment: {SCRYPT_NODE_COIN: pep}
+    depends_on: {init: {condition: service_completed_successfully}}
+    volumes: ['${APP_DATA_DIR:?}/data/pep:/pep', '${APP_DATA_DIR:?}/data/runtime:/runtime']
+    stop_grace_period: 330s
+    mem_limit: 2g
+    cpus: 1
   app:
     networks: [private, dashboard]
     <<: *base
@@ -73,10 +83,11 @@ services:
       SCRYPT_MAINNET_QUALIFIED: '0'
       SCRYPT_LTC_RPC: http://ltc:9332
       SCRYPT_DOGE_RPC: http://doge:22555
+      SCRYPT_PEP_RPC: http://pep:33873
       SCRYPT_SOQ_RPC: http://soq:42119
       SCRYPT_SOQ_MAINNET_QUALIFIED: '0'
     depends_on: {init: {condition: service_completed_successfully}}
-    volumes: ['${APP_DATA_DIR:?}/data/app:/data', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/ltc:/ltc:ro', '${APP_DATA_DIR:?}/data/doge:/doge:ro', '${APP_DATA_DIR:?}/data/soq:/soq:ro']
+    volumes: ['${APP_DATA_DIR:?}/data/app:/data', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/ltc:/ltc:ro', '${APP_DATA_DIR:?}/data/doge:/doge:ro', '${APP_DATA_DIR:?}/data/soq:/soq:ro', '${APP_DATA_DIR:?}/data/pep:/pep:ro']
     stop_grace_period: 30s
     mem_limit: 512m
     cpus: 1
