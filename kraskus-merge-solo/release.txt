@@ -1,5 +1,5 @@
 Kraskus Merge Solo Dev v1
-0.1.0-dev.21
-ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:a6f05f481990e017011fbe4b1dfb5f4d98bf90b7d567f970b3687120ef33e275
-c09efd9dc2d78b5d6afd1e6ad75a19700893e2e56b71e51e4a188d4c7288f283  docker-compose.yml
-98afb8aa97799d3a4f3a33484bf54ffff5a9fff4c19df8dfd53d29ec577e3a5d  umbrel-app.yml
+0.1.0-dev.22
+ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:5c346730f0f815dc43dd20bfdfce152eeb08fda86735367bf95638a0b8c841af
+bf5d6cc904dae7043df3aa287bd074045db688b280a954dbfc467ec59fe8957d  docker-compose.yml
+c19ea130404dc0b9b714f4a5c8ac205fc228bd1a0005357030274d7acee62e31  umbrel-app.yml

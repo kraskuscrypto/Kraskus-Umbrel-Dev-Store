@@ -1,7 +1,7 @@
 # Review recipe: no public Stratum mapping; mainnet mining locked off.
 # APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
 x-base: &base
-  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:a6f05f481990e017011fbe4b1dfb5f4d98bf90b7d567f970b3687120ef33e275
+  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:5c346730f0f815dc43dd20bfdfce152eeb08fda86735367bf95638a0b8c841af
   user: '10001:10001'
   read_only: true
   pids_limit: 192
@@ -69,7 +69,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/soq:/soq', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 1g
-    cpus: 1
+    cpus: 2
   pep:
     <<: *base
     entrypoint: [python3, /app/node-supervisor.py]
@@ -78,7 +78,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/pep:/pep', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 2g
-    cpus: 1
+    cpus: 2
   bells:
     <<: *base
     entrypoint: [python3, /app/node-supervisor.py]
@@ -87,7 +87,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/bells:/bells', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 1536m
-    cpus: 1
+    cpus: 2
   dingo:
     <<: *base
     entrypoint: [python3, /app/node-supervisor.py]
@@ -96,7 +96,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/dingo:/dingo', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 1536m
-    cpus: 1
+    cpus: 2
   lky:
     <<: *base
     entrypoint: [python3, /app/node-supervisor.py]
@@ -105,7 +105,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/lky:/lky', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 1536m
-    cpus: 1
+    cpus: 2
   shic:
     <<: *base
     entrypoint: [python3, /app/node-supervisor.py]
@@ -114,7 +114,7 @@ services:
     volumes: ['${APP_DATA_DIR:?}/data/shic:/shic', '${APP_DATA_DIR:?}/data/runtime:/runtime']
     stop_grace_period: 330s
     mem_limit: 1536m
-    cpus: 1
+    cpus: 2
   app:
     networks: [private, dashboard]
     <<: *base
