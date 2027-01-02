@@ -1,7 +1,7 @@
 # Review recipe: no public Stratum mapping; mainnet mining locked off.
 # APP_DATA_DIR must be an app-specific absolute directory, never a shared node path.
 x-base: &base
-  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:be988d1db20eb43f8abb14f50123a4a3fb3a5dd9f5b1d5931325aaa3a336dedb
+  image: ghcr.io/kraskuscrypto/kraskus-merge-solo@sha256:bddaf2d6e2b2feb31647e7c42e457ce27ffa55aade9c77f7328b084fe15f6809
   user: '10001:10001'
   read_only: true
   pids_limit: 192
@@ -121,12 +121,12 @@ services:
     <<: *base
     environment:
       SCRYPT_NETWORK: main
-      SCRYPT_MAINNET_QUALIFIED: 'pilot26'
+      SCRYPT_MAINNET_QUALIFIED: 'pilot27'
       SCRYPT_LTC_RPC: http://ltc:9332
       SCRYPT_DOGE_RPC: http://doge:22555
       SCRYPT_PEP_RPC: http://pep:33873
       SCRYPT_SOQ_RPC: http://soq:42119
-      SCRYPT_SOQ_MAINNET_QUALIFIED: 'pilot26'
+      SCRYPT_SOQ_MAINNET_QUALIFIED: 'pilot27'
     depends_on: {init: {condition: service_completed_successfully}}
     volumes: ['${APP_DATA_DIR:?}/data/release-notices:/run/merge-notices:ro', '${APP_DATA_DIR:?}/data/app:/data', '${APP_DATA_DIR:?}/data/runtime:/runtime', '${APP_DATA_DIR:?}/data/ltc:/ltc:ro', '${APP_DATA_DIR:?}/data/doge:/doge:ro', '${APP_DATA_DIR:?}/data/soq:/soq:ro', '${APP_DATA_DIR:?}/data/pep:/pep:ro', '${APP_DATA_DIR:?}/data/dingo:/dingo:ro', '${APP_DATA_DIR:?}/data/lky:/lky:ro', '${APP_DATA_DIR:?}/data/shic:/shic:ro', '${APP_DATA_DIR:?}/data/bells:/bells:ro']
     stop_grace_period: 30s
